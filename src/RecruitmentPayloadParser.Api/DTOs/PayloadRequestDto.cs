@@ -1,4 +1,4 @@
-﻿using RecruitmentPayloadParser.Enums;
+using RecruitmentPayloadParser.Enums;
 
 namespace RecruitmentPayloadParser.DTOs
 {

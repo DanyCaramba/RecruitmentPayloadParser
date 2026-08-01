@@ -1,4 +1,3 @@
-using RecruitmentPayloadParser.Api.Results;
 using RecruitmentPayloadParser.Enums;
 
 namespace RecruitmentPayloadParser.Api.Parsers;

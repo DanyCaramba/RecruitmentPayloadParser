@@ -1,6 +1,6 @@
 using System.Text.Json;
 
-namespace RecruitmentPayloadParser.Api.Results;
+namespace RecruitmentPayloadParser.Api.Parsers;
 
 public record ParseResult(
     int ProcessedCount,

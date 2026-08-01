@@ -4,7 +4,6 @@ using System.Text.Json;
 using CsvHelper;
 using CsvHelper.Configuration;
 using RecruitmentPayloadParser.Api.Exceptions;
-using RecruitmentPayloadParser.Api.Results;
 using RecruitmentPayloadParser.Enums;
 
 namespace RecruitmentPayloadParser.Api.Parsers;

@@ -1,4 +1,4 @@
-using RecruitmentPayloadParser.Api.Results;
+using RecruitmentPayloadParser.Api.Parsers;
 using RecruitmentPayloadParser.DTOs;
 
 namespace RecruitmentPayloadParser.Api.Services;

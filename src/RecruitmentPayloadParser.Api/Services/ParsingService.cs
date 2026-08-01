@@ -1,7 +1,6 @@
 using System.Text;
 using RecruitmentPayloadParser.Api.Exceptions;
 using RecruitmentPayloadParser.Api.Parsers;
-using RecruitmentPayloadParser.Api.Results;
 using RecruitmentPayloadParser.DTOs;
 
 namespace RecruitmentPayloadParser.Api.Services;
