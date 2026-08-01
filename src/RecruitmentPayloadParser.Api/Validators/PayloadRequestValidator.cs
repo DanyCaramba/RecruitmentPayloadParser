@@ -8,8 +8,8 @@ public class PayloadRequestValidator : AbstractValidator<PayloadRequestDto>
     public PayloadRequestValidator()
     {
         RuleFor(x => x.Type)
-            .NotNull()
-            .WithMessage("Type cannot be null");
+            .IsInEnum()
+            .WithMessage("Content type is invalid or unsupported.");
 
         RuleFor(x => x.Content)
             .NotEmpty()

@@ -11,11 +11,6 @@ public class InternalJsonContentParser : IContentParser
 
     public ParseResult Parse(string content)
     {
-        if (string.IsNullOrWhiteSpace(content))
-        {
-            return new ParseResult(0, Array.Empty<JsonElement>());
-        }
-
         try
         {
             using var doc = JsonDocument.Parse(content);
