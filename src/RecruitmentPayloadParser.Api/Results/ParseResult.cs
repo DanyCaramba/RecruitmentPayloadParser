@@ -1,8 +1,8 @@
-﻿namespace RecruitmentPayloadParser.Api.Results
-{
-    public class ParseResult
-    {
-        public int ProcessedCount { get; set; }
-        public object Data { get; set; } = default!;
-    }
-}
+using System.Text.Json;
+
+namespace RecruitmentPayloadParser.Api.Results;
+
+public record ParseResult(
+    int ProcessedCount,
+    IReadOnlyCollection<JsonElement> Data
+);
