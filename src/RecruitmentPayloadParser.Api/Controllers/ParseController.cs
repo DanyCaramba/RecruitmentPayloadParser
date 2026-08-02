@@ -28,7 +28,6 @@ public class ParseController : ControllerBase
         var response = new PayloadResponseDto
         {
             Success = true,
-            Message = "Content parsed successfully.",
             ProcessedCount = result.ProcessedCount,
             ParsedData = result.Data
         };
