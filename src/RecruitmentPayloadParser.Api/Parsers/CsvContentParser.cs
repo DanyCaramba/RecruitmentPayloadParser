@@ -3,7 +3,6 @@ using System.IO;
 using System.Text.Json;
 using CsvHelper;
 using CsvHelper.Configuration;
-using Microsoft.Extensions.Logging.Abstractions;
 using RecruitmentPayloadParser.Api.Exceptions;
 using RecruitmentPayloadParser.Enums;
 

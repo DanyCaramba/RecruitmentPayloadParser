@@ -1,5 +1,4 @@
 using System.Text;
-using Microsoft.Extensions.Logging.Abstractions;
 using RecruitmentPayloadParser.Api.Exceptions;
 using RecruitmentPayloadParser.Api.Parsers;
 using RecruitmentPayloadParser.DTOs;
