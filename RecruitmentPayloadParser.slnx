@@ -2,4 +2,7 @@
   <Folder Name="/src/">
     <Project Path="src/RecruitmentPayloadParser.Api/RecruitmentPayloadParser.Api.csproj" />
   </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/RecruitmentPayloadParser.Tests/RecruitmentPayloadParser.Tests.csproj" />
+  </Folder>
 </Solution>
