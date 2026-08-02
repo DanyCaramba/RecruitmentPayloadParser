@@ -1,4 +1,5 @@
 using FluentAssertions;
+using Microsoft.Extensions.Logging.Abstractions;
 using RecruitmentPayloadParser.Api.Exceptions;
 using RecruitmentPayloadParser.Api.Parsers;
 
@@ -6,7 +7,8 @@ namespace RecruitmentPayloadParser.Tests.Unit.Parsers;
 
 public class InternalJsonContentParserTests
 {
-    private readonly InternalJsonContentParser _parser = new();
+    private readonly InternalJsonContentParser _parser = new(NullLogger<InternalJsonContentParser>.Instance);
+
 
     [Fact]
     public void Parse_ShouldReturnSingleItem_WhenJsonIsObject()

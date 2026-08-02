@@ -23,21 +23,37 @@ public class ExceptionHandlingMiddleware
         }
         catch (Exception ex)
         {
-            _logger.LogError(ex, "An error occurred while processing the request: {Message}", ex.Message);
+            LogException(context, ex);
             await HandleExceptionAsync(context, ex);
         }
     }
 
+    private void LogException(HttpContext context, Exception exception)
+    {
+        var statusCode = GetStatusCode(exception);
+
+        if (statusCode == HttpStatusCode.InternalServerError)
+        {
+            _logger.LogError(exception, "An unhandled exception occurred while processing request {TraceId}", context.TraceIdentifier);
+        }
+        else
+        {
+            _logger.LogWarning("Request {TraceId} failed with status {StatusCode}: {Message}", context.TraceIdentifier, (int)statusCode, exception.Message);
+        }
+    }
+
+    private static HttpStatusCode GetStatusCode(Exception exception) => exception switch
+    {
+        InvalidBase64Exception => HttpStatusCode.BadRequest,
+        UnsupportedContentTypeException => HttpStatusCode.BadRequest,
+        ParsingException => HttpStatusCode.UnprocessableEntity,
+        AppException => HttpStatusCode.BadRequest,
+        _ => HttpStatusCode.InternalServerError
+    };
+
     private static Task HandleExceptionAsync(HttpContext context, Exception exception)
     {
-        var statusCode = exception switch
-        {
-            InvalidBase64Exception => HttpStatusCode.BadRequest,
-            UnsupportedContentTypeException => HttpStatusCode.BadRequest,
-            ParsingException => HttpStatusCode.UnprocessableEntity,
-            AppException => HttpStatusCode.BadRequest,
-            _ => HttpStatusCode.InternalServerError
-        };
+        var statusCode = GetStatusCode(exception);
 
         var message = statusCode == HttpStatusCode.InternalServerError
             ? "An unexpected error occurred."
@@ -56,3 +72,4 @@ public class ExceptionHandlingMiddleware
         return context.Response.WriteAsync(JsonSerializer.Serialize(response));
     }
 }
+

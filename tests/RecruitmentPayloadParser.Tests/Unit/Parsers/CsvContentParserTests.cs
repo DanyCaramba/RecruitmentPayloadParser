@@ -1,11 +1,13 @@
 using FluentAssertions;
+using Microsoft.Extensions.Logging.Abstractions;
 using RecruitmentPayloadParser.Api.Parsers;
 
 namespace RecruitmentPayloadParser.Tests.Unit.Parsers;
 
 public class CsvContentParserTests
 {
-    private readonly CsvContentParser _parser = new();
+    private readonly CsvContentParser _parser = new(NullLogger<CsvContentParser>.Instance);
+
 
     [Fact]
     public void Parse_ShouldReturnCorrectResult_WhenCsvIsValid()
@@ -55,11 +57,22 @@ public class CsvContentParserTests
     }
 
     [Fact]
-    public void Parse_ShouldReturnEmptyResult_WhenContentIsEmptyString()
+    public void Parse_ShouldThrowParsingException_WhenContentIsEmptyString()
     {
-        var result = _parser.Parse(string.Empty);
+        var act = () => _parser.Parse(string.Empty);
 
-        result.ProcessedCount.Should().Be(0);
-        result.Data.Should().BeEmpty();
+        act.Should().Throw<RecruitmentPayloadParser.Api.Exceptions.ParsingException>()
+            .WithMessage("CSV content is empty.");
+    }
+
+    [Fact]
+    public void Parse_ShouldThrowParsingException_WhenContentIsJson()
+    {
+        var jsonContent = """[{"id": 1, "name": "John"}]""";
+
+        var act = () => _parser.Parse(jsonContent);
+
+        act.Should().Throw<RecruitmentPayloadParser.Api.Exceptions.ParsingException>()
+            .WithMessage("*appears to be JSON data*");
     }
 }

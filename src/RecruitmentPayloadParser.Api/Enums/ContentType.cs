@@ -1,8 +1,7 @@
-﻿namespace RecruitmentPayloadParser.Enums
+namespace RecruitmentPayloadParser.Enums;
+
+public enum ContentType
 {
-    public enum ContentType
-    {
-        CSV,
-        INTERNAL_JSON
-    }
+    CSV,
+    INTERNAL_JSON
 }
